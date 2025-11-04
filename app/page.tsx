@@ -49,7 +49,7 @@ const palette = {
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
+  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] } },
 };
 
 export default function FritzMullerLanding() {
@@ -109,7 +109,7 @@ export default function FritzMullerLanding() {
             initial="hidden"
             whileInView="show"
             viewport={{ once: true }}
-            variants={fadeUp}
+            variants={fadeUp as any}
           >
             <Badge className="bg-black/90 text-white">Parceria Estratégica</Badge>
             <h1 className="mt-4 text-3xl font-bold sm:text-4xl md:text-5xl">
@@ -152,7 +152,7 @@ export default function FritzMullerLanding() {
             initial={{ opacity: 0, scale: 0.96 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6, ease: "easeOut" }}
+            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           >
             <div className="relative rounded-2xl border bg-white p-4 shadow-xl">
               <div className="grid gap-4 sm:grid-cols-2">
@@ -203,7 +203,7 @@ export default function FritzMullerLanding() {
           initial="hidden"
           whileInView="show"
           viewport={{ once: true }}
-          variants={fadeUp}
+          variants={fadeUp as any}
         >
           <div className="flex items-center gap-2">
             <Globe2 className="h-5 w-5" style={{ color: palette.teal }} />
@@ -289,7 +289,7 @@ export default function FritzMullerLanding() {
           initial="hidden"
           whileInView="show"
           viewport={{ once: true }}
-          variants={fadeUp}
+          variants={fadeUp as any}
         >
           <div className="flex items-center gap-2">
             <Network className="h-5 w-5" style={{ color: palette.orange }} />
@@ -646,6 +646,8 @@ export default function FritzMullerLanding() {
     </main>
   );
 }
+
+
 
 
 
